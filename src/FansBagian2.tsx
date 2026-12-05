@@ -62,7 +62,7 @@ const SHOTS: ShotDef[] = [
     // QA stills: kamera pertama terlalu dekat (kepala menutupi TV) — ditarik mundur
     start: 0, end: 43,
     posA: [37.3, 1.75, 5.6], posB: [37.7, 1.66, 5.05],
-    lookA: [40.1, 1.25, -1.5], lookB: [40.05, 1.3, -1.65],
+    lookA: [40.35, 1.25, -1.5], lookB: [40.3, 1.3, -1.65],
     fov: 46,
   },
   { // 1b — S11: warung, arc perlahan ke layar raksasa (Bimo masuk bingkai kiri)
@@ -78,11 +78,13 @@ const SHOTS: ShotDef[] = [
     lookA: [2.9, 1.3, 10.2], lookB: [3.05, 1.15, 9.0],
     fov: 47,
   },
-  { // 3a — S13: meja makan dari sudut barat-laut ruangan, keempatnya terbaca
-    // QA stills: kamera pertama menempel di kepala ibu — digeser ke sudut
+  { // 3a — S13: meja makan dari sisi BARAT ruangan, keempatnya terbaca
+    // mengelilingi meja (QA stills: sudut ruangan selalu menabrak kepala
+    // ibu yang duduk di kursi barat-laut — sisi barat adalah satu-satunya
+    // sumbu bebas)
     start: 184, end: 246,
-    posA: [36.6, 1.85, 21.6], posB: [37.0, 1.78, 22.0],
-    lookA: [40.6, 0.9, 24.2], lookB: [40.4, 0.92, 24.15],
+    posA: [35.9, 1.8, 24.7], posB: [36.3, 1.74, 24.55],
+    lookA: [40.8, 0.9, 23.9], lookB: [40.6, 0.92, 23.95],
     fov: 47,
   },
   { // 3b — S13: sudut tenggara — dua anggota keluar dari dua pintu
@@ -91,18 +93,19 @@ const SHOTS: ShotDef[] = [
     lookA: [39.9, 0.95, 23.95], lookB: [40.0, 0.95, 24.0],
     fov: 47,
   },
-  { // 4 — S14: teras malam, bidikan lebar berlapis: Rudi kanan, rumah
-    // tetangga menyala di latar kiri-jauh; push-in sangat perlahan
+  { // 4 — S14: teras malam, kamera lurus dari selatan: wajah Rudi diterangi
+    // HP terbaca frontal, rumah tetangga menyala TEPAT di latar belakang
+    // sumbu pandang (bingkai potret sempit — latar harus se-sumbu)
     start: 281, end: 351,
-    posA: [76.4, 1.7, 7.6], posB: [77.0, 1.62, 6.9],
-    lookA: [81.2, 1.02, -0.4], lookB: [80.9, 1.0, -0.2],
+    posA: [79.7, 1.62, 7.7], posB: [80.1, 1.55, 7.0],
+    lookA: [80.15, 1.02, -0.4], lookB: [80.1, 1.0, -0.2],
     fov: 47,
   },
   { // 6 — S16: jalan pagi, tracking dolly dari SELATAN jalan sejajar Bimo
     // (QA stills: sudut pertama hanya memperlihatkan punggung Bimo memenuhi
     // bingkai — kini tiga-perempat depan, wajah + HP terbaca)
     start: 445, end: 539,
-    posA: [9.8, 1.6, 8.6], posB: [2.6, 1.55, 8.0],
+    posA: [4.2, 1.6, 8.6], posB: [-3.4, 1.55, 8.0],
     lookA: [6.3, 1.02, 4.25], lookB: [-0.8, 1.0, 3.55],
     fov: 50,
   },
@@ -377,8 +380,8 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <planeGeometry args={[46, 34]} />
             <meshStandardMaterial color="#182233" roughness={1} />
           </mesh>
-          {/* rumah tetangga di seberang ujung jalan (latar, menghadap kamera) */}
-          <group position={[85.5, 0, -6.5]} rotation={[0, Math.PI, 0]}>
+          {/* rumah tetangga jauh di utara, se-sumbu pandang (menghadap kamera) */}
+          <group position={[84.5, 0, -13]} rotation={[0, Math.PI, 0]}>
             <NightHouses p={[0, 0, 0]} dark={darkCount} />
           </group>
           {/* bulan */}
