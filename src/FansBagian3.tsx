@@ -49,11 +49,13 @@ const SHOTS: ShotDef[] = [
     fov: 48,
   },
   { // 2 — S22: mulai dekat Bimo + layar raksasa (penghitung), dolly OUT
-    // perlahan ke deretan warga berponsel (BUKAN zoom)
+    // perlahan ke deretan warga berponsel (BUKAN zoom). Jalur kamera
+    // berhenti di celah antar-rumah (QA stills: dinding rumah menutup
+    // tepi bingkai bila mundur sampai z 13,8)
     start: 88, end: 183,
-    posA: [2.75, 1.6, 6.4], posB: [-0.2, 2.3, 13.8],
+    posA: [2.75, 1.6, 6.4], posB: [-0.4, 2.2, 12.0],
     lookA: [0.9, 1.45, -0.1], lookB: [0, 1.0, 4.3],
-    mids: [{ at: 0.45, pos: [1.8, 1.75, 9.6], look: [0.4, 1.2, 3.4] }],
+    mids: [{ at: 0.45, pos: [1.2, 1.8, 9.0], look: [0.3, 1.2, 3.4] }],
     fov: 50,
   },
   { // 3 — S23: meja warung, push-in perlahan ke buku catatan
@@ -62,17 +64,20 @@ const SHOTS: ShotDef[] = [
     lookA: [-1.6, 0.85, 0.1], lookB: [-1.6, 0.66, 0.24],
     fov: 47,
   },
-  { // 4 — S24: ruang keluarga, arc perlahan (Bimo menyapa TV seperti kawan)
+  { // 4 — S24: ruang keluarga dari SAMPING (QA stills: dari belakang sofa
+    // wajah + lambaian ke TV tidak terbaca) — profil Bimo menyapa TV
     start: 275, end: 358,
-    posA: [37.2, 1.72, 5.5], posB: [38.4, 1.6, 4.5],
-    lookA: [40.1, 1.3, -1.4], lookB: [39.9, 1.28, -1.5],
-    fov: 46,
+    posA: [42.6, 1.65, 3.2], posB: [42.1, 1.55, 2.6],
+    lookA: [39.8, 1.15, -0.6], lookB: [39.9, 1.15, -0.8],
+    fov: 47,
   },
   { // 5 — S25: ruang makan, dinding bayangan — bayangan warga & kelompok
-    // bertumpuk menjadi SATU bayangan (identitas menyatu)
+    // bertumpuk menjadi SATU bayangan (identitas menyatu). Kamera lebih
+    // tinggi/mundur + bayangan diangkat ke atas kepala (QA stills:
+    // bayangan tertutup kepala tokoh pada versi pertama)
     start: 358, end: 434,
-    posA: [40, 1.6, 27.0], posB: [40, 1.52, 26.2],
-    lookA: [40, 1.25, 21.3], lookB: [40, 1.22, 21.3],
+    posA: [40, 2.25, 28.6], posB: [40, 2.15, 27.6],
+    lookA: [40, 1.35, 21.4], lookB: [40, 1.35, 21.4],
     fov: 47,
   },
   { // 6 — S26: papan poster; E1 perisai hati menyala PENUH (bukti utama)
@@ -287,16 +292,16 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
               lalu bertumpuk menjadi SATU bayangan besar */}
           {shadowFigs.map((sf, i) => {
             const bx = lerp(sf.x + 0.12, 40.05, mergeK);
-            const sc = 1 + mergeK * 0.3;
+            const sc = (1 + mergeK * 0.3) * 1.45;
             return (
-              <mesh key={i} position={[bx, 1.32, 21.21]} scale={[sc, sc * 1.25, 1]}>
+              <mesh key={i} position={[bx, 2.0, 21.21]} scale={[sc, sc * 1.25, 1]}>
                 <circleGeometry args={[0.34, 20]} />
                 <meshBasicMaterial color="#14100c" transparent opacity={0.5 * (1 - mergeK * 0.55)} depthWrite={false} />
               </mesh>
             );
           })}
           {mergeK > 0.05 && (
-            <mesh position={[40.05, 1.34, 21.20]} scale={[1 + mergeK * 0.7, 1.3 + mergeK * 0.8, 1]}>
+            <mesh position={[40.05, 2.02, 21.20]} scale={[(1 + mergeK * 0.7) * 1.45, (1.3 + mergeK * 0.8) * 1.45, 1]}>
               <circleGeometry args={[0.36, 20]} />
               <meshBasicMaterial color="#14100c" transparent opacity={0.62 * mergeK} depthWrite={false} />
             </mesh>

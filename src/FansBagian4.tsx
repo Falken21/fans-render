@@ -50,9 +50,10 @@ const SHOTS: ShotDef[] = [
     fov: 47,
   },
   { // 2 — S31: melepas kaus idola, melipat, memakai kaus sendiri
+    // (tokoh digeser ke barat: semak warung menutupi kakinya di stills v1)
     start: 86, end: 169,
-    posA: [0.75, 1.52, 4.7], posB: [0.68, 1.46, 4.15],
-    lookA: [0.62, 1.05, 1.2], lookB: [0.62, 1.02, 1.2],
+    posA: [0.55, 1.52, 4.7], posB: [0.48, 1.46, 4.15],
+    lookA: [0.4, 1.05, 1.2], lookB: [0.4, 1.02, 1.2],
     fov: 47,
   },
   { // 3 — S32: membaca artikel UTUH di layar raksasa + cek sumber
@@ -69,9 +70,11 @@ const SHOTS: ShotDef[] = [
     fov: 48,
   },
   { // 4 — S33: papan diturunkan, Bimo menyeberang, mendengar seberang
+    // (sumbu pandang digeser ke garis lintasan Bimo x 0,9 — stills v1
+    // memotong Bimo di tepi kiri pada ketukan mendengar)
     start: 253, end: 326,
     posA: [7.0, 1.95, 5.15], posB: [6.4, 1.85, 5.1],
-    lookA: [0.1, 0.85, 5.0], lookB: [0.2, 0.88, 5.0],
+    lookA: [0.55, 0.85, 5.0], lookB: [0.6, 0.88, 5.0],
     fov: 52,
   },
   { // 5 — S34: poster miring ditegakkan kembali dengan tenang
@@ -81,8 +84,10 @@ const SHOTS: ShotDef[] = [
     fov: 47,
   },
   { // 6 — S35: diskusi menunjuk PAPAN KEBIJAKAN, bukan orang
+    // Kamera di UTARA garis jalan (stills v1: motor latar melintas
+    // tepat di bidang kamera dan menutupi adegan f434–490)
     start: 409, end: 517,
-    posA: [2.35, 1.52, 5.3], posB: [2.2, 1.46, 4.8],
+    posA: [2.3, 1.5, 4.35], posB: [2.2, 1.45, 4.1],
     lookA: [2.3, 1.15, 1.2], lookB: [2.32, 1.15, 1.2],
     fov: 48,
   },
@@ -262,7 +267,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
       {/* ================= S31: PISAHKAN DARI HARGA DIRI ================= */}
       {f >= 86 && f < 169 && (
         <group>
-          <group position={[0.62, 0, 1.2]} rotation={[0, 0.1 + spinK * Math.PI * 2, 0]}>
+          <group position={[0.35, 0, 1.15]} rotation={[0, 0.1 + spinK * Math.PI * 2, 0]}>
             <Fig p={[0, 0, 0]} face={spinK >= 0.5 ? "calm" : "proud"} shirt={bimo31Shirt} lowerColor="#5A4632"
               armR={spinK > 0 && spinK < 1 ? -1.6 : -0.25} armL={spinK > 0 && spinK < 1 ? -1.6 : -0.25}
               armRz={-0.3} armLz={0.3} headRx={0.02} />
@@ -274,12 +279,12 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             )}
           </group>
           {/* peti + kaus idola terlipat rapi (muncul sesudah dilepas) */}
-          <mesh position={[1.3, 0.21, 1.25]} castShadow receiveShadow>
+          <mesh position={[1.02, 0.21, 1.3]} castShadow receiveShadow>
             <boxGeometry args={[0.52, 0.42, 0.52]} />
             <meshStandardMaterial color="#8a6540" roughness={0.95} />
           </mesh>
           {spinK >= 0.5 && (
-            <group position={[1.3, 0.45, 1.25]} rotation={[0, 0.2, 0]}>
+            <group position={[1.02, 0.45, 1.3]} rotation={[0, 0.2, 0]}>
               <mesh castShadow>
                 <boxGeometry args={[0.4, 0.07, 0.34]} />
                 <meshStandardMaterial color="#E8833A" roughness={0.95} />
@@ -421,7 +426,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
           </group>
           {/* visualisasi pusat hadiah (S38) */}
           {f >= 757 && f < 868 && (
-            <HeadRewardViz p={[-4.62, 1.62, 0.3]} k={rewardK} tw={f / 30} rotY={0.45} />
+            <HeadRewardViz p={[-4.78, 1.6, 0.05]} k={rewardK} tw={f / 30} rotY={0.45} />
           )}
           {f >= 800 && f < 868 && (
             <pointLight position={[-3.7, 1.6, 0.6]} color="#ffcf7a" intensity={2.2 * rewardK} distance={3} decay={1.8} />

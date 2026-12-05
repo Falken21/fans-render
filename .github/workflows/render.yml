@@ -44,10 +44,10 @@ jobs:
             FRAMES="6 60 110 168 210 262 315 400 480 575 660 770 850"
           elif [ "${{ inputs.part }}" = "3" ]; then
             COMP=FansB3
-            FRAMES="20 120 160 220 310 395 470 560 640 730 760"
+            FRAMES="20 120 165 220 310 400 470 560 640 700 760"
           else
             COMP=FansB4
-            FRAMES="30 70 120 210 280 315 370 460 545 690 810 920 1010"
+            FRAMES="30 70 120 210 280 320 370 460 545 690 810 920 1010"
           fi
           for f in $FRAMES; do
             echo "=== still frame $f ==="

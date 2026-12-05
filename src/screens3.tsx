@@ -159,6 +159,13 @@ export const drawHeadReward = (
 ) => {
   const u = W / 512;
   g.clearRect(0, 0, W, H);
+  // pelat sinar-X: latar navy berbingkai tipis agar bidang visualisasi
+  // terbaca sebagai pelat yang disengaja, bukan kotak hitam kosong
+  // (perbaikan QA stills Bagian 4 v1)
+  g.fillStyle = "rgba(15,22,36,0.94)";
+  rr(g, 22 * u, 22 * u, W - 44 * u, H - 44 * u, 38 * u); g.fill();
+  g.strokeStyle = "rgba(140,170,210,0.55)"; g.lineWidth = 3 * u;
+  rr(g, 22 * u, 22 * u, W - 44 * u, H - 44 * u, 38 * u); g.stroke();
   const cx = 246 * u, cy = 256 * u;
   // siluet profil kepala menghadap kiri (bentuk digambar dari jalur)
   g.fillStyle = "rgba(28,38,56,0.82)";
