@@ -294,16 +294,19 @@ export const Fig: React.FC<{
           </group>
         ))}
         <mesh position={[0, 0.55, 0]} castShadow>
-          <cylinderGeometry args={[0.315, 0.325, 0.30, 16]} />
+          <cylinderGeometry args={[0.26, 0.27, 0.30, 16]} />
           <meshStandardMaterial color={lowerColor} roughness={0.95} />
         </mesh>
       </group>
     ) : (
       <group>
         {/* berdiri: pinggang celana lurus (BUKAN kerucut melebar) + dua
-            kaki celana terpisah — REVISI v2, menggantikan "rok" v1 */}
-        <mesh position={[0, 0.84, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.30, 0.315, 0.24, 16]} />
+            kaki celana terpisah — REVISI v2, menggantikan "rok" v1.
+            QA stills B2: radius pinggang 0,30 (lebar 0,63) tetap melebar
+            seperti rok di layar — diperkecil ke 0,225/0,235 (≈ lebar torso
+            0,21) agar siluet pinggang lurus menempel badan. */}
+        <mesh position={[0, 0.85, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[0.225, 0.235, 0.26, 16]} />
           <meshStandardMaterial color={lowerColor} roughness={0.95} />
         </mesh>
         <TrouserLeg x={-0.13} fwd={legLfwd} color={lowerColor} />

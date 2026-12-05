@@ -51,41 +51,44 @@ const badNewsTex = () => ctex("fans2-badnews", 256, 512, (g) => {
 const newsCardTex = () => ctex("fans2-newscard", 256, 168, (g) => drawNewsCard(g, 256, 168));
 const printTex = () => ctex("fans2-print", 256, 288, (g) => {
   g.clearRect(0, 0, 256, 288);
-  drawSilhouette(g, 128, 118, 120, "#26314B");
+  drawSilhouette(g, 128, 112, 118, "#26314B");
   g.fillStyle = "#26314B"; g.font = "900 44px Arial, sans-serif";
-  g.textAlign = "center"; g.fillText("IDOLA", 128, 246);
+  g.textAlign = "center"; g.fillText("IDOLA", 128, 224);
 });
 
 /* ---------- kamera: 10 bidikan sinematik, TANPA zoom cepat ---------- */
 const SHOTS: ShotDef[] = [
   { // 1a — S11: ruang keluarga, dolly-in perlahan ke TV (lapisan: tanaman–sofa–TV)
+    // QA stills: kamera pertama terlalu dekat (kepala menutupi TV) — ditarik mundur
     start: 0, end: 43,
-    posA: [37.9, 1.55, 4.6], posB: [38.35, 1.47, 4.02],
-    lookA: [40, 1.3, -1.4], lookB: [40, 1.35, -1.7],
+    posA: [37.3, 1.75, 5.6], posB: [37.7, 1.66, 5.05],
+    lookA: [40.1, 1.25, -1.5], lookB: [40.05, 1.3, -1.65],
     fov: 46,
   },
-  { // 1b — S11: warung, arc perlahan ke layar raksasa
+  { // 1b — S11: warung, arc perlahan ke layar raksasa (Bimo masuk bingkai kiri)
     start: 43, end: 86,
-    posA: [1.7, 1.62, 5.9], posB: [1.25, 1.52, 5.15],
-    lookA: [-0.1, 1.3, -0.2], lookB: [0.35, 1.5, -0.15],
+    posA: [2.1, 1.62, 6.1], posB: [1.65, 1.52, 5.35],
+    lookA: [-0.5, 1.35, -0.2], lookB: [-0.1, 1.5, -0.15],
     fov: 48,
   },
   { // 2 — S12: depan rumah, dolly menyamping berparalaks mengikuti Dedi
+    // QA stills: kamera pertama menabrak Dedi di akhir bidikan — dijauhkan
     start: 86, end: 184,
-    posA: [0.1, 1.4, 6.0], posB: [1.0, 1.5, 6.8],
-    lookA: [2.45, 1.35, 10.2], lookB: [2.55, 1.2, 9.3],
+    posA: [0.0, 1.45, 5.2], posB: [0.7, 1.5, 5.9],
+    lookA: [2.9, 1.3, 10.2], lookB: [3.05, 1.15, 9.0],
     fov: 47,
   },
-  { // 3a — S13: meja makan, dolly lateral perlahan sepanjang meja
+  { // 3a — S13: meja makan dari sudut barat-laut ruangan, keempatnya terbaca
+    // QA stills: kamera pertama menempel di kepala ibu — digeser ke sudut
     start: 184, end: 246,
-    posA: [37.3, 1.75, 21.4], posB: [37.7, 1.66, 21.9],
-    lookA: [40.3, 0.9, 24.1], lookB: [40.1, 0.92, 24.05],
+    posA: [36.6, 1.85, 21.6], posB: [37.0, 1.78, 22.0],
+    lookA: [40.6, 0.9, 24.2], lookB: [40.4, 0.92, 24.15],
     fov: 47,
   },
-  { // 3b — S13: sudut seberang — dua anggota keluar dari dua pintu
+  { // 3b — S13: sudut tenggara — dua anggota keluar dari dua pintu
     start: 246, end: 281,
-    posA: [42.1, 1.6, 27.0], posB: [41.7, 1.52, 26.4],
-    lookA: [39.7, 1.0, 23.9], lookB: [39.9, 1.0, 24.0],
+    posA: [42.8, 1.8, 27.2], posB: [42.4, 1.72, 26.6],
+    lookA: [39.9, 0.95, 23.95], lookB: [40.0, 0.95, 24.0],
     fov: 47,
   },
   { // 4 — S14: teras malam, bidikan lebar berlapis: Rudi kanan, rumah
@@ -95,10 +98,12 @@ const SHOTS: ShotDef[] = [
     lookA: [81.2, 1.02, -0.4], lookB: [80.9, 1.0, -0.2],
     fov: 47,
   },
-  { // 6 — S16: jalan pagi, tracking dolly sejajar Bimo (paralaks tiang/pohon)
+  { // 6 — S16: jalan pagi, tracking dolly dari SELATAN jalan sejajar Bimo
+    // (QA stills: sudut pertama hanya memperlihatkan punggung Bimo memenuhi
+    // bingkai — kini tiga-perempat depan, wajah + HP terbaca)
     start: 445, end: 539,
-    posA: [8.6, 1.62, 7.9], posB: [2.0, 1.52, 6.6],
-    lookA: [6.2, 1.05, 4.4], lookB: [-0.2, 1.02, 2.9],
+    posA: [9.8, 1.6, 8.6], posB: [2.6, 1.55, 8.0],
+    lookA: [6.3, 1.02, 4.25], lookB: [-0.8, 1.0, 3.55],
     fov: 50,
   },
   { // 7 — S17: estafet berita, dolly menyamping mengikuti cahaya
@@ -113,10 +118,12 @@ const SHOTS: ShotDef[] = [
     lookA: [0.6, 1.65, -0.15], lookB: [0.85, 1.72, -0.15],
     fov: 49,
   },
-  { // 10 — S20: deretan warga, dolly rendah menyusuri barisan, naik halus di akhir
+  { // 10 — S20: deretan warga, dolly menyusuri barisan dari jarak tetap
+    // (QA stills: dolly pertama menabrak Bimo di tengah menjadi close-up
+    // wajah — kini jarak konstan ±5 m, barisan terbaca utuh)
     start: 814, end: 883,
-    posA: [-6.6, 1.12, 7.7], posB: [5.6, 1.38, 8.0],
-    lookA: [-2.2, 1.02, 4.55], lookB: [2.2, 1.05, 4.55],
+    posA: [-7.4, 1.35, 9.6], posB: [6.4, 1.5, 9.6],
+    lookA: [-2.6, 1.0, 4.55], lookB: [2.6, 1.02, 4.55],
     fov: 50,
   },
 ];
@@ -157,10 +164,10 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
 
   /* --- S12 Dedi: fase-fase literal --- */
   const dediY = f < 132 ? 0.42 : lerp(0.42, 0, easeInOutSoft(seg(f, 132, 140)));
-  const dediWalk = walk(f, 158, 183, [2.3, 0, 10.0], [2.75, 0, 7.9]);
-  const dediPos: V3 = f < 146 ? [2.3, dediY, f < 132 ? 10.3 : lerp(10.3, 10.0, seg(f, 132, 146))]
-    : f < 158 ? [2.3, 0, 10.0] : dediWalk.p;
-  const dediRotY = f < 132 ? Math.PI : f < 146 ? lerp(Math.PI, 2.93, seg(f, 132, 146)) : f < 158 ? 2.93 : dediWalk.rotY;
+  const dediWalk = walk(f, 158, 183, [3.0, 0, 10.0], [3.3, 0, 7.9]);
+  const dediPos: V3 = f < 146 ? [3.0, dediY, f < 132 ? 10.3 : lerp(10.3, 10.0, seg(f, 132, 146))]
+    : f < 158 ? [3.0, 0, 10.0] : dediWalk.p;
+  const dediRotY = f < 132 ? Math.PI : f < 146 ? lerp(Math.PI, 3.0, seg(f, 132, 146)) : f < 158 ? 3.0 : dediWalk.rotY;
   const hammering = f >= 90 && f < 127;
   const dediArmR = hammering ? -2.0 + Math.sin(f * 1.5) * 0.28 : f >= 158 ? -0.25 : f >= 146 ? -1.2 : -0.35;
   const dediArmL = f >= 158 ? -0.25 : f >= 146 ? -1.2 : -0.55;
@@ -176,7 +183,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
   const darkCount = [296, 310, 324, 338].filter((t) => f >= t).length;
 
   /* --- S16 Bimo + motor --- */
-  const bimoWalk = walk(f, 445, 532, [6.5, 0, 4.6], [-0.6, 0, 2.75]);
+  const bimoWalk = walk(f, 445, 532, [6.5, 0, 4.3], [-0.6, 0, 3.6]);
   const motorX = lerp(-13.5, 13.5, seg(f, 466, 524));
 
   /* --- S17 estafet --- */
@@ -276,14 +283,18 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
       {/* ================= S12: Dedi memasang poster + memakai kaus ================= */}
       {f >= 86 && f < 184 && (
         <group>
+          {/* cahaya isi dari arah jalan: muka rumah menghadap utara sehingga
+              backlit dari matahari utama — tanpa ini adegan S12 gelap total */}
+          <pointLight position={[3.0, 2.3, 8.2]} color="#ffe3c0" intensity={26} distance={11} decay={1.7} />
           {/* peti tumpuan */}
-          <mesh position={[2.3, 0.21, 10.3]} castShadow receiveShadow>
+          <mesh position={[3.0, 0.21, 10.3]} castShadow receiveShadow>
             <boxGeometry args={[0.52, 0.42, 0.52]} />
             <meshStandardMaterial color="#8a6540" roughness={0.95} />
           </mesh>
-          {/* poster menempel di dinding rumah (muncul saat dipalu) */}
+          {/* poster menempel di dinding rumah (muncul saat dipalu);
+              x=3,0 = di antara dua jendela, tidak tumpang-tindih */}
           {f >= 88 && (
-            <mesh position={[2.3, 1.66, 10.86]} rotation={[0, Math.PI, 0.05 * (1 - seg(f, 88, 110))]}
+            <mesh position={[3.0, 1.66, 10.86]} rotation={[0, Math.PI, 0.05 * (1 - seg(f, 88, 110))]}
               scale={0.7 + 0.3 * seg(f, 88, 96)}>
               <planeGeometry args={[0.88, 1.1]} />
               <meshBasicMaterial map={posterTex()} toneMapped={false} />
@@ -296,10 +307,11 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
               headRx={f >= 158 ? -0.06 : 0.1}
               legRfwd={f >= 158 ? dediWalk.legR : 0} legLfwd={f >= 158 ? dediWalk.legL : 0}
               bobY={f >= 158 ? dediWalk.bob : 0} />
-            {/* cetakan siluet di kaus (muncul saat kaus dipakai, f>=152) */}
+            {/* cetakan siluet di kaus (muncul saat kaus dipakai, f>=152);
+                ditaruh di dada (y 1,33) agar tidak tertelan pinggang celana */}
             {f >= 152 && (
-              <mesh position={[0, 1.07, 0.218]} scale={0.6 + 0.4 * seg(f, 152, 160)}>
-                <planeGeometry args={[0.3, 0.34]} />
+              <mesh position={[0, 1.33, 0.218]} scale={0.6 + 0.4 * seg(f, 152, 160)}>
+                <planeGeometry args={[0.32, 0.36]} />
                 <meshBasicMaterial map={printTex()} toneMapped={false} transparent />
               </mesh>
             )}
@@ -360,8 +372,13 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
       {f >= 281 && f < 351 && (
         <group>
           <TerraceSet p={[80, 0, 0]} frame={f} />
+          {/* tanah malam (tanpa ini separuh bawah bingkai kosong gelap) */}
+          <mesh position={[80, -0.02, 4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+            <planeGeometry args={[46, 34]} />
+            <meshStandardMaterial color="#182233" roughness={1} />
+          </mesh>
           {/* rumah tetangga di seberang ujung jalan (latar, menghadap kamera) */}
-          <group position={[88.5, 0, -9.5]} rotation={[0, Math.PI, 0]}>
+          <group position={[85.5, 0, -6.5]} rotation={[0, Math.PI, 0]}>
             <NightHouses p={[0, 0, 0]} dark={darkCount} />
           </group>
           {/* bulan */}

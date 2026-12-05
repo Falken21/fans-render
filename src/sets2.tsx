@@ -108,7 +108,8 @@ export const FamilyRoomSet: React.FC<{ p: V3 }> = ({ p }) => (
     <ChairF p={[-0.68, 0, -0.92]} rotY={0} />
     <ChairF p={[0.68, 0, -0.92]} rotY={0} />
     <ChairF p={[-0.68, 0, 0.92]} rotY={Math.PI} />
-    <ChairF p={[0.68, 0, 0.92]} rotY={Math.PI} />
+    {/* kursi paman tertarik keluar & miring — bekas ditinggalkan tergesa (S13) */}
+    <ChairF p={[0.80, 0, 1.08]} rotY={Math.PI - 0.45} />
     {/* hidangan di meja */}
     {([[-0.95, -0.25], [-0.35, 0.28], [0.3, -0.28], [0.95, 0.22], [0, 0]] as const).map(([dx, dz], i) => (
       <Cyl key={i} p={[dx, 0.8, dz]} a={[0.11, 0.13, 0.025]} c={i === 4 ? "#c96f2e" : "#e8e2d4"} />
