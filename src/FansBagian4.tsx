@@ -84,11 +84,11 @@ const SHOTS: ShotDef[] = [
     fov: 47,
   },
   { // 6 — S35: diskusi menunjuk PAPAN KEBIJAKAN, bukan orang
-    // Kamera di UTARA garis jalan (stills v1: motor latar melintas
-    // tepat di bidang kamera dan menutupi adegan f434–490)
+    // Kelompok digeser ke BARAT (stills v1–v2: motor PARKIR set di
+    // (2,9, 0, 2,0) memenuhi latar depan kanan bingkai)
     start: 409, end: 517,
-    posA: [2.3, 1.5, 4.35], posB: [2.2, 1.45, 4.1],
-    lookA: [2.3, 1.15, 1.2], lookB: [2.32, 1.15, 1.2],
+    posA: [0.7, 1.5, 4.35], posB: [0.6, 1.45, 4.1],
+    lookA: [0.7, 1.15, 1.2], lookB: [0.72, 1.15, 1.2],
     fov: 48,
   },
   { // 7 — S36: berjalan pulang melewati dua kubu yang kini satu warung
@@ -378,11 +378,11 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
       {/* ================= S35: KRITIK KEBIJAKAN, BUKAN ORANG ================= */}
       {f >= 409 && f < 517 && (
         <group>
-          <PolicyBoard p={[2.3, 0, 1.15]} rotY={0.35} />
-          <Fig p={[1.5, 0, 2.0]} face="calm" shirt="#2E7D74" lowerColor="#5A4632"
+          <PolicyBoard p={[0.7, 0, 1.15]} rotY={0.35} />
+          <Fig p={[-0.1, 0, 2.0]} face="calm" shirt="#2E7D74" lowerColor="#5A4632"
             rotY={2.35} armR={f >= 430 && f < 478 ? -1.85 : -0.3} armL={-0.25}
             headRx={0.02} headRy={f >= 430 && f < 478 ? -0.3 : 0.2} />
-          <Fig p={[3.15, 0, 1.95]} face={f >= 478 ? "soft" : "calm"} gear={{ kind: "cap", color: "#E8833A" }}
+          <Fig p={[1.55, 0, 1.95]} face={f >= 478 ? "soft" : "calm"} gear={{ kind: "cap", color: "#E8833A" }}
             shirt="#E8833A" lowerColor="#4c4238" rotY={-2.3}
             armR={-0.25} armL={-0.25}
             headRx={f >= 478 ? 0.1 + Math.sin((f - 478) * 0.25) * 0.055 : 0.03} />

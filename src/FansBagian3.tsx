@@ -64,11 +64,12 @@ const SHOTS: ShotDef[] = [
     lookA: [-1.6, 0.85, 0.1], lookB: [-1.6, 0.66, 0.24],
     fov: 47,
   },
-  { // 4 — S24: ruang keluarga dari SAMPING (QA stills: dari belakang sofa
-    // wajah + lambaian ke TV tidak terbaca) — profil Bimo menyapa TV
+  { // 4 — S24: ruang keluarga dari TENGGARA (QA stills r2: profil murni
+    // memotong TV dari bingkai potret) — Bimo 3/4 belakang + lengan
+    // melambai terlihat + TV "KABAR" tetap di bingkai
     start: 275, end: 358,
-    posA: [42.6, 1.65, 3.2], posB: [42.1, 1.55, 2.6],
-    lookA: [39.8, 1.15, -0.6], lookB: [39.9, 1.15, -0.8],
+    posA: [41.9, 1.62, 4.7], posB: [41.5, 1.55, 4.2],
+    lookA: [40.0, 1.25, -1.2], lookB: [40.05, 1.25, -1.3],
     fov: 47,
   },
   { // 5 — S25: ruang makan, dinding bayangan — bayangan warga & kelompok
@@ -149,7 +150,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
 
   /* --- S22: deretan warga; wajah memanas berurutan --- */
   const rowX = [-5.2, -2.6, 0, 2.6, 5.2];
-  const rowShirts = ["#E8833A", "#2D9CDB", "#2E7D74", "#3FA34D", "#607080"];
+  const rowShirts = ["#E8833A", "#2D9CDB", "#7a5fb0", "#3FA34D", "#607080"];
   const rowAngryAt = [118, 132, 146, 160, 172];
 
   /* --- S25: bayangan menyatu --- */
