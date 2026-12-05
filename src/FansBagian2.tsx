@@ -183,7 +183,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
   const uncleWalk = walk(f, 252, 280, [40.9, 0, 23.3], [42.6, 0, 23.7]);
 
   /* --- S14 malam --- */
-  const darkCount = [296, 310, 324, 338].filter((t) => f >= t).length;
+  const darkCount = [296, 314, 332].filter((t) => f >= t).length;
 
   /* --- S16 Bimo + motor --- */
   const bimoWalk = walk(f, 445, 532, [6.5, 0, 4.3], [-0.6, 0, 3.6]);
@@ -381,7 +381,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <meshStandardMaterial color="#182233" roughness={1} />
           </mesh>
           {/* rumah tetangga jauh di utara, se-sumbu pandang (menghadap kamera) */}
-          <group position={[84.5, 0, -13]} rotation={[0, Math.PI, 0]}>
+          <group position={[84.5, 0, -11]} rotation={[0, Math.PI, 0]}>
             <NightHouses p={[0, 0, 0]} dark={darkCount} />
           </group>
           {/* bulan */}

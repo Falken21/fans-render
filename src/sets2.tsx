@@ -225,18 +225,21 @@ export const TerraceSet: React.FC<{ p: V3; frame: number }> = ({ p, frame }) => 
 /* ---------- RUMAH TETANGGA MALAM (S14 — jendela padam satu-satu) ---------- */
 export const NightHouses: React.FC<{ p: V3; dark: number }> = ({ p, dark }) => (
   <group position={p}>
-    {([-5.6, 0, 5.6] as const).map((hx, hi) => (
+    {([-5.6, 0, 5.6] as const).map((hx, hi) => {
+      /* padam RUMAH PER RUMAH (dark = jumlah rumah yang sudah gelap);
+         rumah dibuat bertingkat agar baris jendela atas (y 3,55) terlihat
+         melampaui atap teras Rudi dari kamera selatan */
+      const lit = hi >= dark;
+      return (
       <group key={hi} position={[hx, 0, 0]}>
-        <B p={[0, 1.25, 0]} s={[4.3, 2.5, 3]} c="#3d4657" rough={1} />
-        <mesh position={[0, 2.85, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <B p={[0, 2.3, 0]} s={[4.3, 4.6, 3]} c="#3d4657" rough={1} />
+        <mesh position={[0, 4.95, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
           <cylinderGeometry args={[0.1, 3.4, 1.1, 4]} />
           <meshStandardMaterial color="#2c3242" roughness={1} flatShading />
         </mesh>
-        {([-1.1, 1.1] as const).map((wx, wi) => {
-          const idx = hi * 2 + wi;
-          const lit = idx >= dark;
-          return (
-            <group key={wi} position={[wx, 1.45, -1.53]}>
+        {([1.45, 3.55] as const).map((wy) =>
+          ([-1.1, 1.1] as const).map((wx, wi) => (
+            <group key={`${wy}-${wi}`} position={[wx, wy, -1.53]}>
               <mesh>
                 <planeGeometry args={[0.72, 0.92]} />
                 <meshBasicMaterial color={lit ? "#ffd9a0" : "#141a24"} toneMapped={false} />
@@ -244,11 +247,12 @@ export const NightHouses: React.FC<{ p: V3; dark: number }> = ({ p, dark }) => (
               <B p={[0, 0, 0.01]} s={[0.8, 0.05, 0.02]} c="#232936" />
               <B p={[0, 0, 0.01]} s={[0.05, 1.0, 0.02]} c="#232936" />
             </group>
-          );
-        })}
+          )),
+        )}
         <B p={[0, 0.75, -1.53]} s={[0.8, 1.5, 0.04]} c="#2c3242" />
       </group>
-    ))}
+      );
+    })}
   </group>
 );
 
