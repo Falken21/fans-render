@@ -1,10 +1,18 @@
-name: Fans B2 Render
+name: Fans Render
 
 on:
   workflow_dispatch:
     inputs:
+      part:
+        description: "which part (2, 3 or 4)"
+        type: choice
+        options:
+          - "2"
+          - "3"
+          - "4"
+        default: "3"
       mode:
-        description: "stills (QA frames) or render (full part 2 in 4 parallel chunks)"
+        description: "stills (QA frames) or render (full part in 4 parallel chunks)"
         type: choice
         options:
           - stills
@@ -28,19 +36,29 @@ jobs:
         run: npm ci
       - name: Ensure Remotion browser
         run: npx remotion browser ensure
-      - name: Render stills
+      - name: Render stills part ${{ inputs.part }}
         run: |
           mkdir -p out/stills
-          for f in 6 60 110 168 210 262 315 400 480 575 660 770 850; do
+          if [ "${{ inputs.part }}" = "2" ]; then
+            COMP=FansB2
+            FRAMES="6 60 110 168 210 262 315 400 480 575 660 770 850"
+          elif [ "${{ inputs.part }}" = "3" ]; then
+            COMP=FansB3
+            FRAMES="20 120 160 220 310 395 470 560 640 730 760"
+          else
+            COMP=FansB4
+            FRAMES="30 70 120 210 280 315 370 460 545 690 810 920 1010"
+          fi
+          for f in $FRAMES; do
             echo "=== still frame $f ==="
-            npx remotion still src/index.ts FansB2 "out/stills/f${f}.png" --frame=$f --scale=0.5 --log=error
+            npx remotion still src/index.ts $COMP "out/stills/f${f}.png" --frame=$f --scale=0.5 --log=error
           done
           ls -la out/stills/
       - name: Upload stills
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stills
+          name: stills-p${{ inputs.part }}
           path: out/stills/
 
   render:
@@ -51,38 +69,53 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { start: 0, frames: "0-220" }
-          - { start: 221, frames: "221-441" }
-          - { start: 442, frames: "442-662" }
-          - { start: 663, frames: "663-882" }
+          - { part: "2", comp: FansB2, start: 0, frames: "0-220" }
+          - { part: "2", comp: FansB2, start: 221, frames: "221-441" }
+          - { part: "2", comp: FansB2, start: 442, frames: "442-662" }
+          - { part: "2", comp: FansB2, start: 663, frames: "663-882" }
+          - { part: "3", comp: FansB3, start: 0, frames: "0-194" }
+          - { part: "3", comp: FansB3, start: 195, frames: "195-389" }
+          - { part: "3", comp: FansB3, start: 390, frames: "390-584" }
+          - { part: "3", comp: FansB3, start: 585, frames: "585-779" }
+          - { part: "4", comp: FansB4, start: 0, frames: "0-261" }
+          - { part: "4", comp: FansB4, start: 262, frames: "262-523" }
+          - { part: "4", comp: FansB4, start: 524, frames: "524-785" }
+          - { part: "4", comp: FansB4, start: 786, frames: "786-1047" }
     steps:
       - name: Checkout
+        if: matrix.part == inputs.part
         uses: actions/checkout@v4
       - name: Runner specs
+        if: matrix.part == inputs.part
         run: |
           echo "nproc: $(nproc)"; free -h | head -2
       - name: Setup Node 20
+        if: matrix.part == inputs.part
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - name: Install dependencies
+        if: matrix.part == inputs.part
         run: npm ci
       - name: Ensure Remotion browser
+        if: matrix.part == inputs.part
         run: npx remotion browser ensure
       - name: Render chunk ${{ matrix.frames }}
+        if: matrix.part == inputs.part
         run: |
           mkdir -p out
           echo "RENDER_START=$(date +%s)" >> "$GITHUB_ENV"
-          time npx remotion render src/index.ts FansB2 "out/part${{ matrix.start }}.mp4" --frames=${{ matrix.frames }} --concurrency=4 --log=info
+          time npx remotion render src/index.ts ${{ matrix.comp }} "out/part${{ matrix.start }}.mp4" --frames=${{ matrix.frames }} --concurrency=4 --log=info
           echo "RENDER_END=$(date +%s)" >> "$GITHUB_ENV"
       - name: Timing
+        if: matrix.part == inputs.part
         run: |
           echo "RENDER_SECONDS=$((RENDER_END - RENDER_START))"
           ls -la out/
       - name: Upload chunk
-        if: always()
+        if: always() && matrix.part == inputs.part
         uses: actions/upload-artifact@v4
         with:
-          name: part-${{ matrix.start }}
+          name: p${{ matrix.part }}-part-${{ matrix.start }}
           path: out/
