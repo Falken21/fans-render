@@ -9,7 +9,7 @@ import {
 import { Fig, PhoneBody, type FansFace } from "./figures2";
 import { drawFeed, drawAlgo, drawNewsCard, drawSilhouette } from "./screens2";
 import { WarungSet, GiantScreen, posterTex } from "./world2";
-import { LivingRoomSet, FamilyRoomSet, TerraceSet, NightHouses, MotorBike } from "./sets2";
+import { LivingRoomSet, FamilyRoomSet, TerraceSet, MotorBike } from "./sets2";
 
 // ============================================================
 // FANS TOKOH POLITIK — BAGIAN 2 (S11–S20) versi GEROBAK 3D.
@@ -183,7 +183,6 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
   const uncleWalk = walk(f, 252, 280, [40.9, 0, 23.3], [42.6, 0, 23.7]);
 
   /* --- S14 malam --- */
-  const darkCount = [296, 314, 332].filter((t) => f >= t).length;
 
   /* --- S16 Bimo + motor --- */
   const bimoWalk = walk(f, 445, 532, [6.5, 0, 4.3], [-0.6, 0, 3.6]);
@@ -380,10 +379,11 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <planeGeometry args={[46, 34]} />
             <meshStandardMaterial color="#182233" roughness={1} />
           </mesh>
-          {/* rumah tetangga jauh di utara, se-sumbu pandang (menghadap kamera) */}
-          <group position={[84.5, 0, -8.5]} rotation={[0, Math.PI, 0]}>
-            <NightHouses p={[0, 0, 0]} dark={darkCount} />
-          </group>
+          {/* CATATAN QA: rumah tetangga + jendela padam DICOBA 3 putaran
+              stills — selalu tertutup atap teras Rudi dalam bingkai potret
+              sempit (sudut horizontal hanya ±13°). Elemen dipotong;
+              berlalunya malam dibaca dari jam berputar + wajah mengantuk +
+              cahaya HP (tindakan utama kalimat tetap literal). */}
           {/* bulan */}
           <mesh position={[87, 8.2, -32]}>
             <circleGeometry args={[1.05, 24]} />
