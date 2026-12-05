@@ -237,7 +237,7 @@ export const NightHouses: React.FC<{ p: V3; dark: number }> = ({ p, dark }) => (
           <cylinderGeometry args={[0.1, 3.4, 1.1, 4]} />
           <meshStandardMaterial color="#2c3242" roughness={1} flatShading />
         </mesh>
-        {([1.45, 3.55] as const).map((wy) =>
+        {([1.45, 3.75] as const).map((wy) =>
           ([-1.1, 1.1] as const).map((wx, wi) => (
             <group key={`${wy}-${wi}`} position={[wx, wy, -1.53]}>
               <mesh>

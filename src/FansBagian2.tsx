@@ -381,7 +381,7 @@ const Scene: React.FC<{ frame: number }> = ({ frame: f }) => {
             <meshStandardMaterial color="#182233" roughness={1} />
           </mesh>
           {/* rumah tetangga jauh di utara, se-sumbu pandang (menghadap kamera) */}
-          <group position={[84.5, 0, -11]} rotation={[0, Math.PI, 0]}>
+          <group position={[84.5, 0, -8.5]} rotation={[0, Math.PI, 0]}>
             <NightHouses p={[0, 0, 0]} dark={darkCount} />
           </group>
           {/* bulan */}
