@@ -31,8 +31,11 @@ jobs:
           TH=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['input_thresh'])")
           OFF=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['target_offset'])")
           # 3) MASTER: video stream-copy + loudnorm two-pass audio.
-          #    Apply-pass TP target -2.0 (Bagian 4 lesson: final TP lands ~-1.5 after AAC).
-          ffmpeg -y -v error -i joined.mp4 -af "loudnorm=I=-15:TP=-2.0:LRA=11:measured_I=$I:measured_TP=$TP:measured_LRA=$LRA:measured_thresh=$TH:offset=$OFF:linear=true" \
+          #    Round 1 used linear=true with TP=-2.0: integrated landed -15.29 but true
+          #    peak stayed -1.07 (linear mode applies ~zero gain, no limiting). Round 2:
+          #    dynamic normalization (linear=false) with TP=-1.5 so loudnorm limits true
+          #    peaks to target while holding integrated ~-15 LUFS.
+          ffmpeg -y -v error -i joined.mp4 -af "loudnorm=I=-15:TP=-1.5:LRA=11:measured_I=$I:measured_TP=$TP:measured_LRA=$LRA:measured_thresh=$TH:offset=$OFF:linear=false" \
             -map 0:v -map 0:a -c:v copy -c:a aac -b:a 160k -ar 48000 FANS-MASTER.mp4
           # 4) EDIT: canonical text watermark (cropped to its content box 160x120 @ +920+0,
           #    visually identical to the full-frame canvas, proven in Mpemba) for the whole
