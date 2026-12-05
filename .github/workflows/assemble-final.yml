@@ -1,0 +1,57 @@
+name: Fans Assemble Final
+
+on:
+  workflow_dispatch:
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ffmpeg -version | head -1
+      - name: Assemble MASTER + EDIT + WA
+        run: |
+          set -e
+          cd final-inputs
+          printf "file 'part1.mp4'\nfile 'part2.mp4'\nfile 'part3.mp4'\nfile 'part4.mp4'\n" > concat.txt
+          # 1) Join the 4 approved parts (stream copy)
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -c copy joined.mp4
+          # 2) Loudnorm measure on joined audio
+          MEAS=$(ffmpeg -i joined.mp4 -vn -af loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | awk '/^\{/{f=1} f{print} f&&/^\}/{exit}')
+          echo "$MEAS" > loudnorm-measure-final.json
+          cat loudnorm-measure-final.json
+          I=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['input_i'])")
+          TP=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['input_tp'])")
+          LRA=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['input_lra'])")
+          TH=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['input_thresh'])")
+          OFF=$(python3 -c "import json;d=json.load(open('loudnorm-measure-final.json'));print(d['target_offset'])")
+          # 3) MASTER: video stream-copy + loudnorm two-pass audio.
+          #    Apply-pass TP target -2.0 (Bagian 4 lesson: final TP lands ~-1.5 after AAC).
+          ffmpeg -y -v error -i joined.mp4 -af "loudnorm=I=-15:TP=-2.0:LRA=11:measured_I=$I:measured_TP=$TP:measured_LRA=$LRA:measured_thresh=$TH:offset=$OFF:linear=true" \
+            -map 0:v -map 0:a -c:v copy -c:a aac -b:a 160k -ar 48000 FANS-MASTER.mp4
+          # 4) EDIT: canonical text watermark (cropped to its content box 160x120 @ +920+0,
+          #    visually identical to the full-frame canvas, proven in Mpemba) for the whole
+          #    film + CTA "Ikuti dan Like" overlay starting exactly at t=118.1333 (3.0 s before end).
+          ffmpeg -y -v error -i FANS-MASTER.mp4 -i watermark.png -itsoffset 118.1333 -i cta.mov \
+            -filter_complex "[1:v]crop=160:120:920:0[wm];[0:v][wm]overlay=0:0[v1];[v1][2:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vout]" \
+            -map "[vout]" -map 0:a -c:v libx264 -preset fast -crf 16 -color_range tv -c:a copy FANS-EDIT.mp4
+          # 5) WA copy from EDIT
+          ffmpeg -y -v error -i FANS-EDIT.mp4 -c:v libx264 -crf 27 -maxrate 6M -bufsize 12M -color_range tv -c:a aac -b:a 128k FANS-WA.mp4
+          # 6) Summaries
+          for f in FANS-MASTER.mp4 FANS-EDIT.mp4 FANS-WA.mp4; do
+            echo "== $f"; ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$f"
+          done > probe-summary.txt
+          md5sum FANS-MASTER.mp4 FANS-EDIT.mp4 FANS-WA.mp4 > md5sums.txt
+          cat probe-summary.txt md5sums.txt
+          mkdir -p ../final-out
+          cp FANS-MASTER.mp4 FANS-EDIT.mp4 FANS-WA.mp4 loudnorm-measure-final.json probe-summary.txt md5sums.txt ../final-out/
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: fans-final
+          path: final-out/
